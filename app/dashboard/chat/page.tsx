@@ -38,7 +38,7 @@ export default function ChatPage() {
   return (
     <div className="flex h-[calc(100vh-80px)] w-full gap-6 animate-in fade-in slide-in-from-bottom-6 duration-1000">
       {/* Chat Area (col-span-8) */}
-      <div className="flex-1 lg:flex-[8_8_0%] flex flex-col bg-[#1B263B]/20 border border-white/5 rounded-3xl overflow-hidden shadow-2xl relative">
+      <div className="flex-1 lg:flex-[8_8_0%] flex flex-col card-cyber overflow-hidden relative">
         <ChatHeader />
         
         {/* Messages Scroll Area */}

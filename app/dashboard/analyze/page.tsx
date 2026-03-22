@@ -68,11 +68,11 @@ export default function AnalyzePage() {
       <section className="grid grid-cols-12 gap-6 items-stretch animate-in fade-in slide-in-from-bottom-8 duration-1000">
         
         {/* Top Row: Input & Summary */}
-        <div className="col-span-12 lg:col-span-4 h-[750px]">
+        <div className="col-span-12 lg:col-span-4 min-h-[500px] lg:h-[750px]">
            <AnalysisInputSection />
         </div>
         
-        <div className="col-span-12 lg:col-span-4 h-[750px]">
+        <div className="col-span-12 lg:col-span-4 min-h-[400px] lg:h-[750px]">
            <ThreatScoreCard 
               score={mockData.threat_score} 
               classification={mockData.classification} 
@@ -80,7 +80,7 @@ export default function AnalyzePage() {
            />
         </div>
         
-        <div className="col-span-12 lg:col-span-4 h-[750px]">
+        <div className="col-span-12 lg:col-span-4 min-h-[400px] lg:h-[750px]">
            <ModelBreakdown model_scores={mockData.model_scores} />
         </div>
 
@@ -142,11 +142,11 @@ export default function AnalyzePage() {
         </div>
 
         {/* Bottom Row: Intel & Explanation */}
-        <div className="col-span-12 lg:col-span-6 h-[500px]">
+        <div className="col-span-12 lg:col-span-6 min-h-[400px] lg:h-[500px]">
            <IntelCard campaign={mockData.campaign} actor={mockData.actor} />
         </div>
         
-        <div className="col-span-12 lg:col-span-6 h-[500px]">
+        <div className="col-span-12 lg:col-span-6 min-h-[400px] lg:h-[500px]">
            <ExplanationCard explanation={mockData.explanation} />
         </div>
 

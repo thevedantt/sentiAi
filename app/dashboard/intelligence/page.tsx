@@ -47,21 +47,21 @@ export default function IntelligencePage() {
       </header>
 
       {/* Intelligence Grid */}
-      <section className="grid grid-cols-12 gap-6 items-stretch animate-in fade-in slide-in-from-bottom-8 duration-1000">
+      <section className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch animate-in fade-in slide-in-from-bottom-8 duration-1000">
         
         {/* Graph Area (col-span-8) */}
-        <div className="col-span-12 lg:col-span-8 h-[850px]">
+        <div className="col-span-12 lg:col-span-8 min-h-[500px] lg:h-[850px]">
            <GraphView />
         </div>
         
         {/* Details Panel (col-span-4) */}
-        <div className="col-span-12 lg:col-span-4 h-[850px]">
+        <div className="col-span-12 lg:col-span-4 min-h-[500px] lg:h-[850px]">
            <DetailsPanel />
         </div>
 
         {/* Action Panel Footer (Operational Intel) */}
         <div className="col-span-12 pt-6">
-           <Card className="bg-[#1B263B] border-[#00C9A7]/20 border-t-4 border-t-purple-500 rounded-3xl overflow-hidden shadow-2xl relative group">
+           <Card className="card-cyber border-t-4 border-t-purple-500 overflow-hidden relative group">
               <div className="absolute top-0 right-0 p-8 opacity-20 transition-opacity group-hover:opacity-40">
                  <Target className="h-20 w-24 text-purple-500" />
               </div>

@@ -28,13 +28,13 @@ export default function DashboardPage() {
       </section>
 
       {/* Main Grid Section */}
-      <section className="grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
+      <section className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         
         {/* Left Column (Main Stats) */}
-        <div className="md:col-span-8 space-y-6">
+        <div className="lg:col-span-8 space-y-6">
           
           {/* Activity Graph Big Card */}
-          <Card className="bg-[#1B263B] border-[#00C9A7]/10 rounded-2xl shadow-xl shadow-black/20 overflow-hidden group">
+          <Card className="card-cyber overflow-hidden group">
             <CardHeader className="p-6 border-b border-white/5 space-y-2 flex flex-row items-center justify-between">
               <div className="space-y-1">
                 <CardTitle className="text-sm font-black uppercase tracking-[0.2em] text-foreground flex items-center">
@@ -88,9 +88,9 @@ export default function DashboardPage() {
         </div>
 
         {/* Right Column (Actions & Highlights) */}
-        <div className="md:col-span-4 space-y-6">
+        <div className="lg:col-span-4 space-y-6">
            {/* Quick Actions Panel */}
-           <Card className="bg-[#1B263B] border-[#00C9A7]/10 rounded-2xl shadow-xl shadow-black/20 overflow-hidden group">
+           <Card className="card-cyber overflow-hidden group">
               <CardHeader className="p-6 border-b border-white/5">
                  <CardTitle className="text-sm font-black uppercase tracking-[0.2em] text-foreground flex items-center group-hover:text-accent transition-colors">
                     <PlusCircle className="h-4 w-4 mr-2" />

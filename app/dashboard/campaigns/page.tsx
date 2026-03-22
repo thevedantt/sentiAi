@@ -64,10 +64,10 @@ export default function CampaignsPage() {
       </header>
 
       {/* Campaigns Grid */}
-      <section className="grid grid-cols-12 gap-8 items-stretch animate-in fade-in slide-in-from-bottom-8 duration-1000">
+      <section className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch animate-in fade-in slide-in-from-bottom-8 duration-1000">
         
         {/* Campaign List (col-span-4) */}
-        <div className="col-span-12 lg:col-span-4 h-[850px]">
+        <div className="col-span-12 lg:col-span-4 min-h-[500px] lg:h-[850px]">
            <CampaignList 
               items={mockCampaigns} 
               activeId={activeId} 
@@ -76,14 +76,14 @@ export default function CampaignsPage() {
         </div>
         
         {/* Campaign Details (col-span-8) */}
-        <div className="col-span-12 lg:col-span-8 min-h-[850px]">
+        <div className="col-span-12 lg:col-span-8 min-h-[600px] lg:min-h-[850px]">
            <CampaignDetails {...activeCampaign} />
         </div>
       </section>
 
       {/* Global Campaign Activity Timeline (Optional Visual) */}
       <div className="col-span-12 pt-6">
-         <Card className="bg-[#1B263B] border-[#00C9A7]/10 rounded-3xl overflow-hidden shadow-2xl p-10 relative group">
+         <Card className="card-cyber p-10 relative group">
             <div className="absolute top-0 right-0 p-8 opacity-5">
                <History className="h-32 w-32 " />
             </div>

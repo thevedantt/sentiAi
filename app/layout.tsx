@@ -19,8 +19,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${poppins.variable} dark h-full overflow-hidden`} suppressHydrationWarning>
-      <body className="h-full w-full bg-black text-[#E0E1DD] selection:bg-accent/30 selection:text-accent font-sans antialiased overflow-hidden">
+    <html lang="en" className={`${poppins.variable} dark`} suppressHydrationWarning>
+      <body className="min-h-screen w-full bg-black text-[#E0E1DD] selection:bg-accent/30 selection:text-accent font-sans antialiased overflow-x-hidden">
         {children}
       </body>
     </html>

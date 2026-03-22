@@ -12,7 +12,9 @@ import {
   Settings, 
   User,
   LogOut,
-  ChevronRight
+  ChevronRight,
+  TrendingUp,
+  Activity
 } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
@@ -26,25 +28,39 @@ const menuItems = [
   { name: "Chat", icon: MessageSquare, href: "/dashboard/chat", badge: "2" },
 ]
 
-export function Sidebar() {
+interface SidebarProps {
+  collapsed?: boolean
+}
+
+export function Sidebar({ collapsed = false }: SidebarProps) {
   const pathname = usePathname()
 
   return (
-    <div className="w-72 h-full flex-shrink-0 bg-[#070D14] border-r border-[#00C9A7]/10 flex flex-col p-4 shadow-xl shadow-black/40 overflow-hidden relative z-50">
-      {/* Brand Identity */}
-      <div className="flex items-center space-x-3 px-3 py-6">
-        <div className="h-10 w-10 bg-accent/20 rounded-xl flex items-center justify-center border border-accent/30 shadow-[0_0_15px_rgba(0,201,167,0.2)]">
+    <div className={cn(
+      "h-full flex flex-col bg-[#070D14] transition-all duration-500",
+      collapsed ? "p-3 px-2" : "p-4"
+    )}>
+      {/* Brand Identity / Logo */}
+      <div className={cn(
+        "flex items-center gap-4 px-2 py-8 transition-all duration-500",
+        collapsed ? "justify-center" : "px-3"
+      )}>
+        <div className="h-10 w-10 shrink-0 bg-accent/20 rounded-xl flex items-center justify-center border border-accent/30 shadow-[0_0_15px_rgba(0,201,167,0.2)]">
           <ShieldCheck className="h-6 w-6 text-accent" />
         </div>
-        <div>
-          <h1 className="text-xl font-black tracking-tighter text-foreground uppercase">SentinelAI</h1>
-          <p className="text-[10px] text-accent font-bold tracking-[0.2em] -mt-1 uppercase opacity-80">Fusion v2.0</p>
-        </div>
+        {!collapsed && (
+          <div className="animate-in fade-in slide-in-from-left-2 duration-700">
+            <h1 className="text-xl font-black tracking-tighter text-foreground uppercase">SentinelAI</h1>
+            <p className="text-[10px] text-accent font-black tracking-[0.2em] -mt-1 uppercase opacity-80">Fusion v2.0</p>
+          </div>
+        )}
       </div>
 
-      {/* Navigation */}
-      <nav className="flex-1 mt-8 space-y-2">
-        <p className="text-[10px] font-black tracking-[0.3em] uppercase text-muted-foreground/60 px-3 mb-4">Core Interface</p>
+      {/* Navigation Layer */}
+      <nav className="flex-1 mt-6 space-y-2">
+        {!collapsed && (
+          <p className="text-[9px] font-black tracking-[0.4em] uppercase text-muted-foreground/50 px-3 mb-6 animate-in fade-in duration-1000">Core Network</p>
+        )}
         
         {menuItems.map((item) => {
           const isActive = pathname === item.href || (item.href !== "/dashboard" && pathname.startsWith(item.href))
@@ -53,35 +69,45 @@ export function Sidebar() {
             <Link key={item.name} href={item.href}>
               <div
                 className={cn(
-                  "flex items-center justify-between px-3 py-3 rounded-xl transition-all duration-300 group cursor-pointer",
+                  "flex items-center justify-between px-3 py-3 rounded-xl transition-all duration-300 group cursor-pointer relative",
                   isActive 
-                    ? "bg-accent/10 border border-accent/20" 
-                    : "hover:bg-white/5 border border-transparent"
+                    ? "bg-accent/10 border border-accent/20 text-accent" 
+                    : "hover:bg-white/5 border border-transparent text-muted-foreground",
+                  collapsed && "justify-center px-0"
                 )}
               >
-                <div className="flex items-center space-x-3">
+                <div className={cn("flex items-center", collapsed ? "justify-center" : "space-x-4")}>
                   <div className={cn(
-                    "p-2 rounded-lg transition-colors",
-                    isActive ? "text-accent bg-accent/10 shadow-[0_0_10px_rgba(0,201,167,0.1)]" : "text-muted-foreground group-hover:text-foreground"
+                    "p-2 rounded-lg transition-all",
+                    isActive ? "text-accent bg-accent/10 shadow-[0_0_15px_rgba(0,201,167,0.2)]" : "group-hover:text-foreground"
                   )}>
-                    <item.icon className="h-5 w-5" />
+                    <item.icon className={cn("transition-transform duration-300", !isActive && "group-hover:scale-110", collapsed ? "h-6 w-6" : "h-5 w-5")} />
                   </div>
-                  <span className={cn(
-                    "font-bold text-sm tracking-tight transition-colors",
-                    isActive ? "text-foreground" : "text-muted-foreground group-hover:text-foreground"
-                  )}>
-                    {item.name}
-                  </span>
+                  
+                  {!collapsed && (
+                    <span className={cn(
+                      "font-bold text-sm tracking-tight transition-colors animate-in fade-in slide-in-from-left-2 duration-500",
+                      isActive ? "text-foreground" : "group-hover:text-foreground"
+                    )}>
+                      {item.name}
+                    </span>
+                  )}
                 </div>
                 
+                {/* Badge Overlay */}
                 {item.badge && (
-                  <Badge className="bg-accent text-accent-foreground text-[10px] h-5 min-w-5 flex items-center justify-center rounded-full p-0">
-                    {item.badge}
-                  </Badge>
+                  collapsed ? (
+                    <div className="absolute top-1 right-1 h-3 w-3 bg-destructive rounded-full border-2 border-[#070D14]" />
+                  ) : (
+                    <Badge className="bg-accent text-accent-foreground text-[10px] h-5 min-w-5 flex items-center justify-center rounded-full p-0 shadow-lg shadow-accent/20 animate-in zoom-in duration-700">
+                      {item.badge}
+                    </Badge>
+                  )
                 )}
                 
-                {isActive && (
-                  <div className="h-4 w-1 bg-accent rounded-full absolute -left-0 opacity-80" />
+                {/* Selection Indicator Bar */}
+                {isActive && !collapsed && (
+                   <div className="h-5 w-1 bg-accent rounded-full absolute -left-1 shadow-[0_0_10px_#00C9A7]" />
                 )}
               </div>
             </Link>
@@ -89,24 +115,42 @@ export function Sidebar() {
         })}
       </nav>
 
-      <div className="mt-auto space-y-4">
-        <div className="h-px bg-[#00C9A7]/10 w-full" />
+      {/* User Session Interface */}
+      <div className="mt-auto space-y-6">
+        <div className="h-px bg-white/5 w-full mx-auto" />
         
-        {/* User Card */}
-        <div className="bg-[#0D1B2A]/40 rounded-xl p-3 border border-white/5 group transition-all hover:bg-[#0D1B2A]/60">
-          <div className="flex items-center space-x-3">
-            <div className="h-10 w-10 rounded-full bg-gradient-to-tr from-accent to-primary flex items-center justify-center border border-white/10 shadow-lg">
-              <span className="text-accent-foreground font-black text-xs">VA</span>
+        {/* User Persona */}
+        <div className={cn(
+          "bg-[#0D1B2A]/40 rounded-2xl border border-white/5 group transition-all duration-300 hover:bg-[#0D1B2A]/70 relative overflow-hidden",
+          collapsed ? "p-2" : "p-3"
+        )}>
+          <div className="flex items-center justify-between h-full">
+            <div className={cn("flex items-center", collapsed ? "justify-center w-full" : "space-x-3")}>
+               <div className="h-10 w-10 shrink-0 rounded-xl bg-gradient-to-tr from-accent to-secondary flex items-center justify-center border border-white/10 shadow-xl group-hover:scale-105 transition-transform">
+                 <span className="text-accent-foreground font-black text-xs">VA</span>
+               </div>
+               
+               {!collapsed && (
+                 <div className="flex-1 min-w-0 animate-in fade-in duration-700">
+                   <h4 className="text-sm font-black text-foreground truncate tracking-tight">Analyst 042</h4>
+                   <p className="text-[10px] text-accent/70 uppercase font-black tracking-[0.2em] leading-none mt-1">L3 Forensic</p>
+                 </div>
+               )}
             </div>
-            <div className="flex-1 min-w-0">
-              <h4 className="text-sm font-bold text-foreground truncate">Analyst 042</h4>
-              <p className="text-[10px] text-muted-foreground uppercase font-black tracking-widest leading-none mt-1">L3 Security</p>
-            </div>
-            <Button variant="ghost" size="icon" className="h-8 w-8 text-muted-foreground hover:text-accent hover:bg-accent/10 rounded-lg">
-              <LogOut className="h-4 w-4" />
-            </Button>
+            
+            {!collapsed && (
+               <Button variant="ghost" size="icon" className="h-8 w-8 text-muted-foreground hover:text-destructive hover:bg-destructive/10 rounded-lg shrink-0 transition-colors">
+                 <LogOut className="h-4 w-4" />
+               </Button>
+            )}
           </div>
         </div>
+        
+        {collapsed && (
+           <Button variant="ghost" size="icon" className="h-10 w-10 mx-auto w-full text-muted-foreground hover:text-destructive hover:bg-destructive/10 rounded-xl transition-all">
+             <LogOut className="h-5 w-5" />
+           </Button>
+        )}
       </div>
     </div>
   )
