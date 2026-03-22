@@ -100,14 +100,14 @@ export function CampaignDetails({ id, type, risk, status, actor, time }: Campaig
                    </div>
                    
                    <div className="h-32 w-full flex items-end justify-between space-x-1.5 pt-4">
-                      {Array.from({ length: 48 }).map((_, i) => (
+                      {[42, 58, 23, 85, 91, 14, 66, 30, 77, 45, 12, 89, 54, 38, 71, 95, 23, 67, 41, 88, 55, 33, 76, 49, 10, 82, 36, 68, 92, 44, 18, 75, 59, 31, 87, 62, 28, 98, 51, 15, 74, 40, 60, 22, 90, 48, 35, 79].map((h, i) => (
                         <div 
                           key={i} 
                           className={cn(
                             "flex-1 rounded-sm transition-all duration-700 hover:scale-y-125 hover:bg-destructive",
                             i > 30 && i < 40 ? "bg-destructive/40" : "bg-white/5"
                           )}
-                          style={{ height: `${10 + Math.random() * 90}%` }}
+                          style={{ height: `${h}%` }}
                         />
                       ))}
                    </div>

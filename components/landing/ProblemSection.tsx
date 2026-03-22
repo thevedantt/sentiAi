@@ -45,7 +45,7 @@ export function ProblemSection() {
            </h2>
            
            <p className="max-w-2xl mx-auto text-lg text-muted-foreground/80 font-medium italic">
-             Yesterday's security stack relies on disconnected models trying to solve complex, cross-domain threats in isolation.
+             Yesterday&apos;s security stack relies on disconnected models trying to solve complex, cross-domain threats in isolation.
            </p>
         </div>
 

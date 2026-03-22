@@ -90,14 +90,14 @@ export function DetailsPanel() {
             <h4 className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Observed Activity Frequency</h4>
             
             <div className="h-24 w-full flex items-end justify-between space-x-1 pt-6">
-               {Array.from({ length: 24 }).map((_, i) => (
+               {[40, 70, 45, 90, 65, 30, 85, 40, 55, 75, 95, 60, 40, 70, 45, 90, 65, 30, 85, 40, 55, 75, 95, 60].map((h, i) => (
                   <div 
                     key={i} 
                     className={cn(
                       "flex-1 rounded-t-sm transition-all duration-700 hover:bg-destructive hover:scale-y-110",
                       i > 15 && i < 20 ? "bg-destructive/40" : "bg-white/5"
                     )}
-                    style={{ height: `${10 + Math.random() * 90}%` }}
+                    style={{ height: `${h}%` }}
                   />
                ))}
             </div>
